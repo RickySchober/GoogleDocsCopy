@@ -13,8 +13,7 @@ const baseStyles = "cursor-pointer rounded transition-all";
 
 const variantStyles = {
   default: "",
-  toolbar: "hover:bg-gray-100 px-2 py-0.5 text-sm text-gray-700",
-  primary: "bg-blue-600 hover:bg-blue-700 px-4 py-2 text-white",
+  toolbar: "text-3xl hover:bg-gray-200 px-3.5 py-1 text-gray-800 rounded-lg",
 };
 const Button: React.FC<ButtonProps> = ({ className, children, variant = "default", ...props }) => {
   return (

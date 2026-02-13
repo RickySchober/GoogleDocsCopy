@@ -1,14 +1,15 @@
 import React from "react";
-import { Routes } from "react-router-dom";
-
-import Button from "@/components/Button.js";
+import { Routes, Route } from "react-router-dom";
+import Home from "@/pages/Home.js";
+import Document from "@/pages/Document.js";
 
 export default function App() {
   return (
     <>
-      <Routes></Routes>
-      <Button>fix</Button>
-      <button className="rounded bg-blue-500 px-4 py-2 text-white">fix</button>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/document/:id" element={<Document />} />
+      </Routes>
     </>
   );
 }

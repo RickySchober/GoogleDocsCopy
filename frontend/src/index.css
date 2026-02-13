@@ -1,1 +1,94 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-gray-50;
+  }
+}
+.custom-quill .ql-container {
+  border: none !important; /* ← Added !important */
+}
+
+.custom-quill .ql-editor {
+  border: none !important; /* ← Added !important */
+}
+body {
+  font-family: Roboto, sans-serif;
+}
+
+/* Quill font-size and spacing overrides to better match Google Docs */
+.custom-quill .ql-editor {
+  font-size: 16px; /* base font-size similar to Google Docs */
+  line-height: 1.6; /* more airy lines like Docs */
+  padding: 0.5rem 0; /* reduce default padding */
+}
+.custom-quill .ql-editor p {
+  margin: 0 0 1em;
+}
+
+/* explicit px size mappings for ql-size-<n> classes registered in Editor */
+.custom-quill .ql-editor .ql-size-8px {
+  font-size: 22px;
+}
+.custom-quill .ql-editor .ql-size-9px {
+  font-size: 25px;
+}
+.custom-quill .ql-editor .ql-size-10px {
+  font-size: 28px;
+}
+.custom-quill .ql-editor .ql-size-11px {
+  font-size: 31px;
+}
+.custom-quill .ql-editor .ql-size-12px {
+  font-size: 34px;
+}
+.custom-quill .ql-editor .ql-size-13px {
+  font-size: 36px;
+}
+.custom-quill .ql-editor .ql-size-14px {
+  font-size: 39px;
+}
+.custom-quill .ql-editor .ql-size-15px {
+  font-size: 42px;
+}
+.custom-quill .ql-editor .ql-size-16px {
+  font-size: 45px;
+}
+.custom-quill .ql-editor .ql-size-18px {
+  font-size: 50px;
+}
+.custom-quill .ql-editor .ql-size-20px {
+  font-size: 56px;
+}
+.custom-quill .ql-editor .ql-size-22px {
+  font-size: 62px;
+}
+.custom-quill .ql-editor .ql-size-24px {
+  font-size: 67px;
+}
+.custom-quill .ql-editor .ql-size-26px {
+  font-size: 73px;
+}
+.custom-quill .ql-editor .ql-size-28px {
+  font-size: 78px;
+}
+.custom-quill .ql-editor .ql-size-32px {
+  font-size: 90px;
+}
+.custom-quill .ql-editor .ql-size-36px {
+  font-size: 101px;
+}
+.custom-quill .ql-editor .ql-size-48px {
+  font-size: 134px;
+}
+.custom-quill .ql-editor .ql-size-72px {
+  font-size: 202px;
+}
+.custom-quill .ql-editor .ql-size-96px {
+  font-size: 269px;
+}
+
+/* ensure size classes are high specificity to override quill defaults */
+.custom-quill .ql-editor span[class*="ql-size-"] {
+  line-height: inherit;
+}

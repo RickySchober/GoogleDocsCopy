@@ -1,7 +1,6 @@
-from app.trades import trades
-from app.auth import auth
+
 from fastapi import FastAPI
-from app.cards import cards
+from app.document import routes as document_routes
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import init_db
 import os
@@ -28,7 +27,5 @@ app.add_middleware(
 async def on_startup():
     await init_db()
 
-app.include_router(cards.router)
-app.include_router(auth.router)
-app.include_router(trades.router)
+app.include_router(document_routes.router)
 

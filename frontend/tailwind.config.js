@@ -14,7 +14,8 @@ export default {
         success: "#22c55e",
       },
       fontFamily: {
-        sans: ["system-ui", "Avenir", "Helvetica", "Arial", "sans-serif"],
+        sans: ["Roboto", "sans-serif"],
+        "google-sans": ["Roboto", "sans-serif"],
       },
       borderRadius: {
         zero: "0px",
