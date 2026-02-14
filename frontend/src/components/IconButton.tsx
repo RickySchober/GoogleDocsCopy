@@ -1,5 +1,12 @@
+/*  Reusable component for buttons using the Google icons font and Tippy for hover tooltips.
+    Used for toolbar buttons and action buttons in the document list.
+*/
 import Tippy from "@tippyjs/react";
+import "tippy.js/themes/light.css";
 import React from "react";
+
+// Cast Tippy to React component to resolve JSX type issue
+const TippyComponent = Tippy as unknown as React.FC<any>;
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon: string;
@@ -10,7 +17,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const Button: React.FC<ButtonProps> = ({ icon, hoverText, onClick, variant, ...props }) => {
   return (
-    <Tippy
+    <TippyComponent
       placement="bottom"
       delay={[350, 0]}
       interactive={false}
@@ -37,7 +44,7 @@ const Button: React.FC<ButtonProps> = ({ icon, hoverText, onClick, variant, ...p
           {icon}
         </span>
       </button>
-    </Tippy>
+    </TippyComponent>
   );
 };
 export default Button;

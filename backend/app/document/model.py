@@ -11,24 +11,3 @@ class Document(SQLModel, table=True):
     content: str  # Stores Quill Delta JSON as string
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
-
-
-class DocumentCreate(SQLModel):
-    """Schema for creating a document"""
-    title: str
-    content: str
-
-
-class DocumentUpdate(SQLModel):
-    """Schema for updating a document"""
-    title: Optional[str] = None
-    content: Optional[str] = None
-
-
-class DocumentResponse(SQLModel):
-    """Schema for document response"""
-    id: str
-    title: str
-    content: str
-    created_at: datetime
-    updated_at: datetime

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 export function useOnClickOutside(handler: () => void) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const listener = (event: MouseEvent | TouchEvent) => {

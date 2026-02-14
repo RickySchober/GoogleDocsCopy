@@ -2,15 +2,20 @@ import React, { useRef, useState, useEffect } from "react";
 import ReactQuill, { Quill } from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
 
-import ToolbarListbox from "./ListBox.js";
-import IconButton from "./IconButton.js";
-import AnimatedDropDown from "@/components/AnimatedDropdown.js";
+import IconButton from "../../../components/IconButton.js";
+
 import api from "@/api/client.js";
 import { pxSizes } from "@/lib/constants.js";
 
 interface EditorProps {
   documentId?: string | null;
   initialContent?: string;
+}
+
+// Type definition for Quill size format to properly type Size.whitelist
+interface QuillSizeFormat {
+  whitelist: string[];
+  [key: string]: any;
 }
 
 const Editor: React.FC<EditorProps> = ({ documentId = null, initialContent = "" }) => {
@@ -24,9 +29,7 @@ const Editor: React.FC<EditorProps> = ({ documentId = null, initialContent = "" 
   // Register pixel font sizes with Quill so we can use exact px values
   useEffect(() => {
     try {
-      const Size = Quill.import("formats/size");
-      // Assign whitelist and re-register
-      // @ts-ignore
+      const Size = Quill.import("formats/size") as QuillSizeFormat;
       Size.whitelist = pxSizes;
       Quill.register(Size, true);
     } catch (err) {
@@ -34,7 +37,6 @@ const Editor: React.FC<EditorProps> = ({ documentId = null, initialContent = "" 
       console.warn("Quill size registration failed:", err);
     }
   }, []);
-
   // Custom toolbar with Google Docs-like options
   const modules = {
     toolbar: {
@@ -43,7 +45,28 @@ const Editor: React.FC<EditorProps> = ({ documentId = null, initialContent = "" 
   };
 
   useEffect(() => {
-    setContent(initialContent || "");
+    if (!initialContent) {
+      setContent("");
+      return;
+    }
+    // Handle double-encoded JSON: parse once, check if it's a string, parse again
+    try {
+      let delta = JSON.parse(initialContent);
+      // If delta.ops[0].insert is a string that looks like JSON, parse it again
+      if (delta.ops && delta.ops[0] && typeof delta.ops[0].insert === "string") {
+        const innerJson = delta.ops[0].insert;
+        try {
+          delta = JSON.parse(innerJson);
+        } catch {
+          // If inner parse fails, keep the outer delta as-is
+        }
+      }
+      setContent(delta);
+    } catch {
+      // If not valid JSON at all, treat as HTML
+      console.warn("Initial content is not valid JSON, treating as HTML");
+      setContent(initialContent);
+    }
   }, [initialContent]);
 
   // Handler functions for toolbar buttons
@@ -234,7 +257,11 @@ const Editor: React.FC<EditorProps> = ({ documentId = null, initialContent = "" 
     }
     saveTimer.current = window.setTimeout(async () => {
       try {
-        await api.patch(`/documents/${documentId}`, { content: value });
+        // Save Delta (JSON format) instead of HTML to preserve all formatting including font size
+        const delta = quillRef.current?.getEditor().getContents();
+        const deltaJson = JSON.stringify(delta);
+        await api.patch(`/documents/${documentId}`, { content: deltaJson });
+        console.log("Document content saved (Delta JSON)");
       } catch (err) {
         console.error("Failed to save content:", err);
       }

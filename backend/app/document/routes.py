@@ -4,7 +4,8 @@ from sqlmodel import select
 from datetime import datetime
 from app.database import engine
 
-from .model import Document, DocumentCreate, DocumentUpdate, DocumentResponse
+from .model import Document
+from .schemas import DocumentCreate, DocumentUpdate, DocumentResponse
 
 
 router = APIRouter(prefix="/documents", tags=["documents"])

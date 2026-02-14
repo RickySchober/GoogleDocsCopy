@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
+import Editor from "./components/Editor.js";
+import Toolbar from "./components/Toolbar.js";
+
 import api from "@/api/client.js";
-import Editor from "@/components/Editor.js";
-import Toolbar from "@/components/Toolbar.js";
 
 const Document: React.FC = () => {
   const { id } = useParams<{ id: string }>();

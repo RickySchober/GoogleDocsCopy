@@ -1,6 +1,9 @@
+/* Simple document list page that shows all documents for the user and allows creating new documents.
+ */
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "@/api/client";
+
+import api from "@/api/client.js";
 
 interface Document {
   id: string;

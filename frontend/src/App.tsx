@@ -1,7 +1,8 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import Home from "@/pages/Home.js";
-import Document from "@/pages/Document.js";
+
+import Document from "@/pages/Document/Document.js";
+import Home from "@/pages/Home/Home.js";
 
 export default function App() {
   return (

@@ -1,6 +1,5 @@
-/* Custom Button component with default styling used accross the application.
-   Additional styling can be passed via the className prop and also override default styling.
-*/
+/* Custom Button component with default styling for toolbar.
+ */
 import React from "react";
 
 import { cn } from "@/lib/utils.js";
