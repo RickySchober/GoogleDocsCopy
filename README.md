@@ -1,4 +1,4 @@
-## MTGTrader
+## Google Docs Copy
 This project aims to replicate the UI and functionality of google docs document editor as closely as possible. It is designed to relatively simple 
 but organized and provide easy framework for scaling its functionality.
 
@@ -30,8 +30,8 @@ To run this application locally for development purposes, follow these steps ass
 4.  In a new tab Setup backend:
     ```bash
     cd backend/
-    conda create --name GoogleDocsClone
-    conda activate GoogleDocsClone
+    conda create --name GoogleDocsClopy
+    conda activate GoogleDocsClopy
     conda install fastapi uvicorn sqlmodel sqlalchemy passlib pydantic bcrypt==4.3.0 python-jose aiosqlite
     uvicorn app.main:app --reload
     ```
@@ -39,3 +39,4 @@ To run this application locally for development purposes, follow these steps ass
     The application should now be running on a local port (likely http://localhost:5173/).
 
 ---
+
